@@ -58,12 +58,11 @@ function sphereRows(frame, x0, y0) {
 /**
  * @param {"light"|"dark"} themeName
  * @param {{repos:number, contributions:number, createdAt:Date, languages:{name:string,pct:number}[]}} stats
- * @param {{now?: Date, still?: boolean}} [opts] still : une seule image fixe (aperçus raster)
+ * @param {{still?: boolean}} [opts] still : une seule image fixe (aperçus raster)
  */
 export function renderNeofetch(themeName, stats, opts = {}) {
   const t = THEMES[themeName];
   const win = WINDOW[themeName];
-  const now = opts.now ?? new Date();
   const T = new Type();
   const parts = [];
   const size = 17;
@@ -190,7 +189,7 @@ export function renderNeofetch(themeName, stats, opts = {}) {
 
   // — Sphère, centrée verticalement sur la colonne d'infos.
   const sphereH = S.rows * S.cellH;
-  const sphereTop = Math.round((promptY + 58 + infoBottom) / 2 - sphereH / 2 - 18);
+  const sphereTop = Math.round((promptY + 58 + infoBottom) / 2 - sphereH / 2);
   const frames = traceSphere(S);
   const shown = opts.still ? [frames[0]] : frames;
   const step = S.period / S.frames;
@@ -200,14 +199,9 @@ export function renderNeofetch(themeName, stats, opts = {}) {
         `<g class="f${opts.still ? " still" : ""}"${i ? ` style="animation-delay:${(i * step).toFixed(2)}s"` : ""}>${sphereRows(f, PAD, sphereTop + S.size)}</g>`,
     )
     .join("");
-  const captionY = sphereTop + sphereH + 30;
-  const date = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Paris" }).format(now);
-  const sphereMid = PAD + (S.cols * S.cellW) / 2;
   parts.push(
     // Ligatures coupées : JetBrains Mono fusionnerait sinon « == » ou « != ».
     `<g font-family='${SPHERE_FONT}' font-size="${S.size}" style="font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0">${sphere}</g>`,
-    T.text("mono", "sphère ray-tracée en ASCII", { x: sphereMid, y: captionY, size: 12.5, fill: t.faint, anchor: "middle" }),
-    T.text("mono", `rendu le ${date}`, { x: sphereMid, y: captionY + 19, size: 12.5, fill: t.faint, anchor: "middle" }),
   );
 
   // — Fenêtre de terminal.
