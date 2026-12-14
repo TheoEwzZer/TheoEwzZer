@@ -1,0 +1,20 @@
+{
+  "name": "theoewzzer-profile",
+  "private": true,
+  "description": "Générateur des visuels du README de profil GitHub de Théo Fabiano.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:live": "node scripts/build.mjs live",
+    "build:static": "node scripts/build.mjs static"
+  },
+  "dependencies": {
+    "opentype.js": "^2.0.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

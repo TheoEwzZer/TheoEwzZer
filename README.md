@@ -1,136 +1,145 @@
-<h1 align="center">Théo Fabiano</h1>
+<!--
+  Les visuels (assets/) sont générés par scripts/build.mjs : modifier les textes
+  dans scripts/content.mjs puis relancer `npm run build`, jamais les SVG à la main.
+  La carte neofetch est régénérée chaque nuit par .github/workflows/profile.yml.
+-->
+
+<a href="https://www.theofabiano.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/header-dark.svg">
+    <img width="100%" src="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/header-light.svg" alt="Théo Fabiano, développeur freelance. Votre idée, réalisée de A à Z par une seule personne. Du site web au jeu vidéo, de l'app mobile au logiciel sur mesure : je conçois et je construis.">
+  </picture>
+</a>
 
 <p align="center">
-  <b>Développeur freelance ultra-polyvalent</b> — je transforme une idée en produit qui tient en conditions réelles.<br/>
-  <sub>Du site web au jeu vidéo, de l'app mobile au logiciel sur-mesure : je conçois et je construis, de A à Z.</sub>
+  <a href="https://www.theofabiano.com"><b>theofabiano.com</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.linkedin.com/in/theo-fabiano">LinkedIn</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="mailto:theo.fabianomattei@gmail.com">theo.fabianomattei@gmail.com</a>
 </p>
 
-<p align="center">
-  <a href="https://www.theofabiano.com"><img src="https://img.shields.io/badge/Portfolio-theofabiano.com-D9694A?style=for-the-badge&labelColor=2B2723" alt="Portfolio"/></a>
-  <a href="https://www.linkedin.com/in/theo-fabiano"><img src="https://img.shields.io/badge/LinkedIn-Théo_Fabiano-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=2B2723" alt="LinkedIn"/></a>
-  <a href="mailto:theo.fabianomattei@gmail.com"><img src="https://img.shields.io/badge/Me_contacter-Email-658B6A?style=for-the-badge&logo=gmail&logoColor=white&labelColor=2B2723" alt="Email"/></a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/neofetch-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/neofetch-light.svg" alt="Fiche neofetch de Théo Fabiano : développeur fullstack freelance, Epitech (Bac+5, ingénierie logicielle), échange à l'Université Laval au Québec, actuellement chez Base for Music. Domaines : web, mobile, jeux vidéo, 3D, IA. Chiffres GitHub et langages mis à jour chaque nuit.">
+</picture>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/💼_Disponible_en_freelance-D9694A?style=flat-square" alt="Disponibilité"/>
-  <img src="https://komarev.com/ghpvc/?username=TheoEwzZer&label=Vues%20du%20profil&color=D9694A&style=flat-square" alt="Vues du profil"/>
-</p>
+<br><br>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/heading-cases-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/heading-cases-light.svg" alt="01, Réalisations : quatre projets, quatre univers.">
+</picture>
 
-### 👋 À propos
+<a href="https://calepio.fr"><img align="right" width="47%" src="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/cases/calepio.webp" alt="Capture d'écran de Calepio dans un cadre de navigateur"></a>
 
-Développeur **fullstack freelance** formé à **Epitech** (ingénierie logicielle depuis 2022), avec un semestre d'échange à l'**Université Laval** au Québec. Auto-entrepreneur, je livre des produits **de bout en bout** : applications web & SaaS, apps mobiles, logiciels desktop, jeux vidéo, API et outils sur-mesure.
+<sub><code>01 / 04</code>&nbsp;&nbsp;WEB & SAAS · 2026</sub>
 
-J'attache autant d'importance à un **code fiable et maintenable** qu'à une **interface soignée**. Ma marque de fabrique : la polyvalence — je passe du C++ bas-niveau et des moteurs de rendu au Next.js / Stripe, du gameplay Unreal Engine au SaaS en production.
+### Calepio
 
-```ts
-const theo = {
-  role: "Développeur freelance fullstack",
-  formation: "Epitech · échange à l'Université Laval (Québec) 🇨🇦",
-  domaines: ["Web & SaaS", "Mobile", "Jeux vidéo", "Desktop", "IA & systèmes", "API / moteurs"],
-  devise: "Votre idée, réalisée de A à Z par une seule personne.",
-  statut: "Ouvert aux missions freelance",
-};
-```
+_La facturation des micro-entrepreneurs, enfin sans prise de tête._
 
----
+Devis, factures, avoirs et factures récurrentes conformes à la loi française, PDF générés automatiquement, suivi URSSAF et paiement en ligne.
 
-### 🧩 Ce que je fais
+**En ligne** · en production sur calepio.fr<br>
+**4** · types de documents légaux gérés<br>
+**Stripe** · paiement en ligne et abonnement Pro
 
-| | Domaine | Ce que je livre |
-|---|---|---|
-| 🌐 | **Web & SaaS** | Apps Next.js / React en production, auth, paiement Stripe, temps réel |
-| 📱 | **Mobile** | Apps Android natives (Kotlin) & multiplateformes (Flutter / Dart) |
-| 🎮 | **Jeux vidéo** | Unreal Engine 5 (C++), Unity (C#), moteurs & gameplay maison |
-| 🖥️ | **Desktop** | Logiciels Electron, natif Win32 / C++, outils système |
-| 🎨 | **Graphisme & 3D** | Moteurs de rendu OpenGL, path tracing GPU, ray tracing |
-| 🤖 | **IA & systèmes** | Réseaux de neurones, apprentissage par renforcement, serveurs MCP |
+`Next.js 16` `Supabase` `Stripe` &nbsp;→&nbsp;[**calepio.fr**](https://calepio.fr)
 
----
+<br clear="all">
 
-### 🚀 Projets sélectionnés
+<a href="https://www.conteo.xyz"><img align="right" width="47%" src="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/cases/conteo.webp" alt="Capture d'écran de Contéo dans un cadre de navigateur"></a>
 
-| Projet | Description | Stack |
-|---|---|---|
-| **[Prism](https://github.com/TheoEwzZer/prism)** | Navigateur de bureau inspiré d'Arc, optimisé Windows — onglets verticaux, espaces, vues divisées, palette de commande | `Electron` `React` `TypeScript` |
-| **[Ledgy](https://getledgy.fr)** 🌍 | SaaS de comptabilité & facturation pour micro-entrepreneurs (conforme loi FR), PDF, URSSAF, Stripe Billing | `Next.js` `Supabase` `Stripe` |
-| **[Chainly](https://chainly.vercel.app)** 🌍 | Plateforme d'automatisation de workflows type n8n / Zapier, éditeur drag-and-drop | `Next.js` `Prisma` `PostgreSQL` |
-| **[NeuralMatePlay](https://github.com/TheoEwzZer/NeuralMatePlay)** ⭐ | Moteur d'échecs par apprentissage par renforcement (self-play façon AlphaZero, SE-ResNet + MCTS) | `Python` `MCTS` |
-| **[SceneLab](https://github.com/TheoEwzZer/SceneLab)** | Éditeur de scènes 3D avec double pipeline OpenGL + path tracing GPU, PBR, 23 shaders GLSL | `C++20` `OpenGL` `ImGui` |
-| **[WinSight-MCP](https://github.com/TheoEwzZer/WinSight-MCP)** | Serveur MCP donnant à Claude Code une vue sur le bureau Windows (capture d'écran) | `Python` `MCP` `Win32` |
+<sub><code>02 / 04</code>&nbsp;&nbsp;MOBILE & IA · 2026</sub>
 
-<sub>🌍 démo en ligne · ⭐ mis en avant par la communauté — et bien plus sur <a href="https://www.theofabiano.com">theofabiano.com</a></sub>
+### Contéo
 
----
+_Ce soir, c'est l'enfant qui invente l'histoire._
 
-### 🛠️ Stack & outils
+Une app mobile où l'enfant choisit ses héros, un objet et un décor ; l'IA écrit une histoire unique, lue, racontée à voix douce ou animée en roman visuel.
 
-**Langages**
-<p>
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black"/>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white"/>
-  <img src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black"/>
-  <img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Haskell-5D4F85?style=flat-square&logo=haskell&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Assembly-654FF0?style=flat-square&logo=nvme&logoColor=white"/>
-</p>
+**En ligne** · publiée sur Google Play<br>
+**3** · modes : texte, audio, roman visuel<br>
+**EIP** · projet d'équipe mené sur 3 ans
 
-**Frameworks & bibliothèques**
-<p>
-  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white"/>
-  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black"/>
-  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Electron-47848F?style=flat-square&logo=electron&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white"/>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Unreal_Engine-0E1128?style=flat-square&logo=unrealengine&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Unity-000000?style=flat-square&logo=unity&logoColor=white"/>
-  <img src="https://img.shields.io/badge/OpenGL-5586A4?style=flat-square&logo=opengl&logoColor=white"/>
-</p>
+`React Native` `FastAPI` `Gemini` &nbsp;→&nbsp;[**conteo.xyz**](https://www.conteo.xyz)
 
-**Bases de données & infra**
-<p>
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white"/>
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Stripe-635BFF?style=flat-square&logo=stripe&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black"/>
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white"/>
-</p>
+<br clear="all">
 
----
+<img align="right" width="47%" src="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/cases/seizen.webp" alt="Écran titre de Seizen : une cité japonaise de nuit et un ninja sur les toits">
 
-### 💼 Parcours
+<sub><code>03 / 04</code>&nbsp;&nbsp;JEUX VIDÉO · 2026</sub>
 
-- 🥷 **Lead Developer — Seizen** *(Freelance · 2025 – 2026)* · MMORPG d'action sous Unreal Engine 5 (C++), écosystème complet : serveur de jeu, site, launcher, bot Discord.
-- 🎮 **Enseignant Unity — Algorithmics** *(Freelance · 2024 – 2025)* · Initiation d'adolescents au développement de jeux 2D/3D.
-- 🎓 **Assistant pédagogique — Epitech Marseille** *(2024 – 2025)* · Accompagnement d'étudiants sur des projets C, web et Python.
-- ⚡ **Développeur Fullstack — Enedis** *(Stage · 2023)* · Outils web pour l'équipe Smart Grid & Electric Mobility (Python, FastAPI, React, PostgreSQL).
+### Seizen
 
----
+_Un jeu multijoueur en ligne, et tout l'écosystème autour._
 
-### 📊 GitHub en chiffres
+Un MMORPG d'action sous Unreal Engine 5 : combats temps réel, réplication réseau optimisée et backend dédié pour les sessions, l'inventaire et les escouades.
 
-<p align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=TheoEwzZer&show_icons=true&hide_border=true&title_color=D9694A&icon_color=D9694A&text_color=808080&bg_color=00000000&include_all_commits=true&count_private=true" alt="Stats GitHub"/>
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=TheoEwzZer&layout=compact&hide_border=true&title_color=D9694A&text_color=808080&bg_color=00000000&langs_count=10" alt="Langages les plus utilisés"/>
-</p>
+**17 mois** · de mission freelance en lead developer<br>
+**4** · briques : jeu, site, launcher, bot Discord<br>
+**UE 5.7** · Unreal Engine en C++
 
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=TheoEwzZer&hide_border=true&ring=D9694A&fire=D9694A&currStreakLabel=D9694A&background=00000000&stroke=808080&dates=808080&sideNums=808080&sideLabels=808080&currStreakNum=808080&dayLabels=808080" alt="Séries de contributions"/>
-</p>
+`Unreal Engine 5` `C++` `Nakama` &nbsp;·&nbsp; <sub>mission client, code privé</sub>
 
----
+<br clear="all">
 
-<p align="center">
-  <b>Une idée à concrétiser ?</b><br/>
-  <a href="https://www.theofabiano.com">Découvrir mon travail</a> · <a href="mailto:theo.fabianomattei@gmail.com">Me contacter</a>
-</p>
+<a href="https://github.com/TheoEwzZer/SceneLab"><img align="right" width="47%" src="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/cases/scenelab.webp" alt="Capture d'écran de l'éditeur 3D SceneLab dans un cadre de navigateur"></a>
+
+<sub><code>04 / 04</code>&nbsp;&nbsp;GRAPHISME & 3D · 2025</sub>
+
+### SceneLab
+
+_Un éditeur 3D, de l'aperçu instantané au rendu photoréaliste._
+
+Un éditeur de scènes 3D/2D en C++20 : gizmos de manipulation, éclairage physique (PBR) et un path tracer GPU qui calcule la lumière en temps réel.
+
+**2** · moteurs de rendu : rastérisation et path tracing<br>
+**23** · shaders GLSL<br>
+**C++20** · OpenGL et ImGui
+
+`C++20` `OpenGL` `ImGui` &nbsp;→&nbsp;[**code source**](https://github.com/TheoEwzZer/SceneLab)
+
+<br clear="all">
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/heading-archive-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/heading-archive-light.svg" alt="02, Et aussi, en open source : le reste de l'atelier.">
+</picture>
+
+| Projet                                                             | En bref                                                                                                                                   | Stack                           |
+| :----------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------ |
+| [**Prism**](https://github.com/TheoEwzZer/prism)                   | Navigateur de bureau inspiré d'Arc : onglets verticaux, espaces, vues divisées. Chaque onglet est une vue native peinte par-dessus React. | `Electron` `React` `TypeScript` |
+| [**NeuralMatePlay**](https://github.com/TheoEwzZer/NeuralMatePlay) | Moteur d'échecs par renforcement : pré-entraînement sur des parties de maîtres, puis self-play façon AlphaZero.                           | `Python` `MCTS`                 |
+| [**Chainly**](https://chainly.vercel.app)                          | Automatisation de workflows façon n8n ou Zapier, avec éditeur visuel en drag-and-drop. [Code](https://github.com/TheoEwzZer/Chainly)      | `Next.js` `Prisma` `PostgreSQL` |
+| [**gemini-desktop**](https://github.com/TheoEwzZer/gemini-desktop) | Client Gemini natif pour Windows : environ 270 Ko, sans navigateur embarqué.                                                              | `C++` `Win32` `WebView2`        |
+| [**WinSight-MCP**](https://github.com/TheoEwzZer/WinSight-MCP)     | Serveur MCP qui donne à Claude Code une vue sur le bureau Windows.                                                                        | `Python` `MCP` `Win32`          |
+| [**Taskify**](https://github.com/TheoEwzZer/Taskify)               | Gestion de tâches façon Notion et Trello : vues Kanban, table et calendrier.                                                              | `Next.js` `Appwrite`            |
+| [**Raytracer**](https://github.com/TheoEwzZer/Raytracer)           | Ray tracer à plugins : sphères, plans, cylindres, cônes et ombres portées.                                                                | `C++` `SFML`                    |
+| [**Corewar**](https://github.com/TheoEwzZer/corewar)               | Assembleur et machine virtuelle où des programmes s'affrontent dans une mémoire partagée.                                                 | `C`                             |
+
+<sub>Tout le reste est dans les <a href="https://github.com/TheoEwzZer?tab=repositories">dépôts publics</a>.</sub>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/heading-journey-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/heading-journey-light.svg" alt="03, Parcours : le chemin, jusqu'ici.">
+</picture>
+
+**Expériences**
+
+- `2026 → auj.` **Base for Music** · Développeur Full Stack, stage. APIs modulaires sous NestJS, PostgreSQL et Kysely, audit de performances.
+- `2025 → 2026` **Seizen** · Lead Developer, freelance. Gameplay, réseau client/serveur, site, launcher et bot Discord sous Unreal Engine.
+- `2024 → 2025` **Algorithmics** · Enseignant Unity, freelance. Initiation d'adolescents au jeu vidéo 2D/3D.
+- `2024 → 2025` **Epitech Marseille** · Assistant pédagogique régional. Ateliers et suivi d'étudiants en C, web et Python.
+- `2023` **Enedis** · Développeur Fullstack, stage. Outils web pour l'équipe Smart Grid & Electric Mobility.
+
+**Formation**
+
+- `2022 → 2027` **Epitech** · Diplôme d'Expert en technologies de l'information, Bac+5 visé par l'État (RNCP 7), majeure Ingénierie logicielle.
+- `2025 → 2026` **Université Laval, Québec** · Année d'échange : infographie 3D temps réel, C++20 et OpenGL.
+
+<br>
+
+<a href="https://www.theofabiano.com"><img width="100%" src="https://raw.githubusercontent.com/TheoEwzZer/TheoEwzZer/main/assets/footer.svg" alt="Une idée à concrétiser ? Écrivez-moi : je réponds sous 24 h. theofabiano.com"></a>
+
+<p align="center"><sub>Visuels générés par <a href="https://github.com/TheoEwzZer/TheoEwzZer/blob/main/scripts/build.mjs">un script maison</a> : texte vectorisé, sphère ray-tracée en ASCII, chiffres GitHub mis à jour chaque nuit.</sub></p>

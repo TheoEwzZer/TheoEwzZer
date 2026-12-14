@@ -1,0 +1,56 @@
+name: Profil · carte neofetch
+
+# Régénère chaque nuit la carte neofetch (dépôts, contributions, langages)
+# et la commite si elle a changé. Le reste des visuels est statique :
+# `npm run build:static` en local quand un texte change.
+on:
+  schedule:
+    - cron: "17 3 * * *" # chaque nuit, 3 h 17 UTC (minute décalée : moins de file d'attente)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-neofetch
+  cancel-in-progress: false
+
+jobs:
+  neofetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # sharp (devDependency) ne sert qu'aux visuels statiques : inutile ici.
+      - run: npm ci --omit=dev
+
+      - run: npm run build:live
+        env:
+          # Optionnel : un secret PROFILE_TOKEN (PAT en lecture seule) compte
+          # aussi les contributions privées ; sinon le jeton du workflow suffit.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Commit de la carte si elle a changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/neofetch-light.svg assets/neofetch-dark.svg
+          if git diff --cached --quiet; then
+            echo "Carte inchangée."
+          else
+            git commit -m "chore(profile): mise à jour de la carte neofetch"
+            git push
+          fi
