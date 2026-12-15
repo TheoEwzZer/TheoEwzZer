@@ -92,14 +92,41 @@ async function countPrivate(login, privateToken) {
   if (viewer.login.toLowerCase() !== login.toLowerCase()) {
     return { count: 0, note: `Le jeton personnel appartient à ${viewer.login}, pas à ${login} : ignoré` };
   }
-  const count = viewer.privateRepos.totalCount;
+  // REST d'abord : GET /user/repos est documenté pour les jetons fine-grained
+  // (permission Metadata en lecture). GraphQL sert de second avis dans le log.
+  const rest = await countPrivateRest(privateToken);
+  const graphql = viewer.privateRepos.totalCount;
+  const count = Math.max(rest, graphql);
+  const detail = `REST ${rest}, GraphQL ${graphql}`;
   return {
     count,
     note:
       count > 0
-        ? `Jeton personnel valide (${viewer.login}) : ${count} dépôts privés visibles`
-        : `Jeton personnel valide (${viewer.login}) mais 0 dépôt privé visible : régler « Repository access » sur « All repositories »`,
+        ? `Jeton personnel valide (${viewer.login}) : ${count} dépôts privés visibles (${detail})`
+        : `Jeton personnel valide (${viewer.login}) mais 0 dépôt privé visible (${detail}) : régler « Repository access » sur « All repositories »`,
   };
+}
+
+/** Dépôts privés (hors forks) dont le propriétaire du jeton est le titulaire. */
+async function countPrivateRest(token) {
+  let count = 0;
+  for (let page = 1; ; page++) {
+    const res = await fetch(
+      `https://api.github.com/user/repos?visibility=private&affiliation=owner&per_page=100&page=${page}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+          "User-Agent": "profile-readme-build",
+        },
+      },
+    );
+    if (!res.ok) throw new Error(`API GitHub (REST) : HTTP ${res.status}`);
+    const repos = await res.json();
+    count += repos.filter((r) => !r.fork).length;
+    if (repos.length < 100) return count;
+  }
 }
 
 /**
