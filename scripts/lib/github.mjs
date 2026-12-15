@@ -24,8 +24,11 @@ const PROFILE_QUERY = `query($login: String!) {
   }
 }`;
 
-const PRIVATE_QUERY = `query($login: String!) {
-  user(login: $login) {
+// Avec un jeton personnel, on interroge `viewer` (le propriétaire du jeton) :
+// c'est la requête standard pour ses propres dépôts privés.
+const PRIVATE_QUERY = `query {
+  viewer {
+    login
     privateRepos: repositories(ownerAffiliations: OWNER, isFork: false, privacy: PRIVATE) { totalCount }
   }
 }`;
@@ -74,7 +77,29 @@ async function gql(token, query, variables) {
   if (!res.ok) throw new Error(`API GitHub : HTTP ${res.status}`);
   const json = await res.json();
   if (json.errors) throw new Error(`API GitHub : ${json.errors.map((e) => e.message).join(" ; ")}`);
-  return json.data.user;
+  return json.data.user ?? json.data.viewer;
+}
+
+/**
+ * Dépôts privés vus par le jeton personnel, avec un diagnostic lisible dans
+ * les logs de la CI (jamais le jeton lui-même).
+ */
+async function countPrivate(login, privateToken) {
+  if (!privateToken) {
+    return { count: 0, note: "PROFILE_TOKEN absent : dépôts publics seulement" };
+  }
+  const viewer = await gql(privateToken, PRIVATE_QUERY, {});
+  if (viewer.login.toLowerCase() !== login.toLowerCase()) {
+    return { count: 0, note: `Le jeton personnel appartient à ${viewer.login}, pas à ${login} : ignoré` };
+  }
+  const count = viewer.privateRepos.totalCount;
+  return {
+    count,
+    note:
+      count > 0
+        ? `Jeton personnel valide (${viewer.login}) : ${count} dépôts privés visibles`
+        : `Jeton personnel valide (${viewer.login}) mais 0 dépôt privé visible : régler « Repository access » sur « All repositories »`,
+  };
 }
 
 /**
@@ -90,7 +115,8 @@ export async function fetchStats(login, { token, privateToken } = {}) {
   const strongest = privateToken || token;
 
   const profile = await gql(token, PROFILE_QUERY, { login });
-  const { privateRepos } = await gql(strongest, PRIVATE_QUERY, { login });
+  // En local, GITHUB_TOKEN=$(gh auth token) est déjà un jeton personnel.
+  const priv = await countPrivate(login, privateToken || (process.env.CI ? undefined : token));
 
   const nodes = [];
   const langToken = LANGUAGES_INCLUDE_PRIVATE ? strongest : token;
@@ -115,7 +141,8 @@ export async function fetchStats(login, { token, privateToken } = {}) {
 
   return {
     repos: profile.publicRepos.totalCount,
-    privateRepos: privateRepos.totalCount,
+    privateRepos: priv.count,
+    privateNote: priv.note,
     contributions: profile.contributionsCollection.contributionCalendar.totalContributions,
     createdAt: new Date(profile.createdAt),
     languages: entries.map(([name], i) => ({ name, pct: pcts[i] })),

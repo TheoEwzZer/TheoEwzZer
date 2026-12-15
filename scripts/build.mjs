@@ -56,6 +56,7 @@ async function buildLive() {
     // Secret vide en CI quand PROFILE_TOKEN n'existe pas : on l'ignore.
     privateToken: process.env.PROFILE_TOKEN || undefined,
   });
+  console.log(`  ${stats.privateNote}`);
   console.log(
     `  ${stats.repos} publics + ${stats.privateRepos} privés · ${stats.contributions} contributions · ${stats.languages.map((l) => `${l.name} ${l.pct}%`).join(", ")}`,
   );
