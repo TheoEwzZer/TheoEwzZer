@@ -51,9 +51,13 @@ async function buildStatic() {
 
 async function buildLive() {
   console.log("Carte neofetch");
-  const stats = await fetchStats(LOGIN, process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN);
+  const stats = await fetchStats(LOGIN, {
+    token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN,
+    // Secret vide en CI quand PROFILE_TOKEN n'existe pas : on l'ignore.
+    privateToken: process.env.PROFILE_TOKEN || undefined,
+  });
   console.log(
-    `  ${stats.repos} dépôts · ${stats.contributions} contributions · ${stats.languages.map((l) => `${l.name} ${l.pct}%`).join(", ")}`,
+    `  ${stats.repos} publics + ${stats.privateRepos} privés · ${stats.contributions} contributions · ${stats.languages.map((l) => `${l.name} ${l.pct}%`).join(", ")}`,
   );
   for (const theme of THEMES) {
     await write(`neofetch-${theme}.svg`, renderNeofetch(theme, stats));

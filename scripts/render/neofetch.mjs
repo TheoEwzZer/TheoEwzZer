@@ -57,7 +57,7 @@ function sphereRows(frame, x0, y0) {
 
 /**
  * @param {"light"|"dark"} themeName
- * @param {{repos:number, contributions:number, createdAt:Date, languages:{name:string,pct:number}[]}} stats
+ * @param {{repos:number, privateRepos:number, contributions:number, createdAt:Date, languages:{name:string,pct:number}[]}} stats
  * @param {{still?: boolean}} [opts] still : une seule image fixe (aperçus raster)
  */
 export function renderNeofetch(themeName, stats, opts = {}) {
@@ -125,7 +125,9 @@ export function renderNeofetch(themeName, stats, opts = {}) {
   y += rowH;
 
   const since = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }).format(stats.createdAt);
-  row("Dépôts", `${stats.repos} publics`);
+  // Les privés n'apparaissent que si le jeton les voit (sinon 0 : ligne publique seule).
+  const repoLine = stats.privateRepos > 0 ? `${stats.repos} publics · ${stats.privateRepos} privés` : `${stats.repos} publics`;
+  row("Dépôts", repoLine);
   row("Contributions", `${frNumber(stats.contributions)} sur les 12 derniers mois`);
   row("Membre depuis", since);
 
@@ -239,7 +241,7 @@ export function renderNeofetch(themeName, stats, opts = {}) {
     title: "neofetch — Théo Fabiano",
     desc: [
       ...N.about.map(([k, v]) => `${k} : ${v}.`),
-      `GitHub : ${stats.repos} dépôts publics, ${frNumber(stats.contributions)} contributions sur les 12 derniers mois, membre depuis ${since}.`,
+      `GitHub : ${repoLine.replace(" · ", " et ")} (dépôts), ${frNumber(stats.contributions)} contributions sur les 12 derniers mois, membre depuis ${since}.`,
       `Langages : ${langs}.`,
     ].join(" "),
     style,

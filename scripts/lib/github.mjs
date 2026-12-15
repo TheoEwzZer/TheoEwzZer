@@ -1,11 +1,38 @@
-// Chiffres GitHub publics, relus à chaque build (API GraphQL).
+// Chiffres GitHub, relus à chaque build (API GraphQL).
+//
+// Deux jetons, deux rôles :
+// - token (GITHUB_TOKEN du workflow) : vue publique du profil. Contributions
+//   = exactement le calendrier affiché sur github.com/TheoEwzZer, langages du
+//   code public (vérifiable par les visiteurs).
+// - privateToken (secret PROFILE_TOKEN, lecture seule, optionnel) : sert
+//   uniquement à compter les dépôts privés. Un jeton fine-grained ne voit pas
+//   les contributions privées faites dans des organisations : on ne lui confie
+//   donc pas le calendrier.
+// Aucun nom de dépôt privé n'est jamais affiché, seulement des totaux.
 
-const QUERY = `query($login: String!, $after: String) {
+/**
+ * Langages calculés sur le code public seulement (vérifiable par les visiteurs).
+ * Passer à true pour y inclure les dépôts privés visibles par privateToken.
+ */
+const LANGUAGES_INCLUDE_PRIVATE = false;
+
+const PROFILE_QUERY = `query($login: String!) {
   user(login: $login) {
     createdAt
     contributionsCollection { contributionCalendar { totalContributions } }
-    repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-      totalCount
+    publicRepos: repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) { totalCount }
+  }
+}`;
+
+const PRIVATE_QUERY = `query($login: String!) {
+  user(login: $login) {
+    privateRepos: repositories(ownerAffiliations: OWNER, isFork: false, privacy: PRIVATE) { totalCount }
+  }
+}`;
+
+const LANGUAGES_QUERY = `query($login: String!, $after: String) {
+  user(login: $login) {
+    repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false${LANGUAGES_INCLUDE_PRIVATE ? "" : ", privacy: PUBLIC"}) {
       pageInfo { hasNextPage endCursor }
       nodes { languages(first: 20, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name } } } }
     }
@@ -34,32 +61,44 @@ function percentages(values) {
   return floored;
 }
 
-export async function fetchStats(login, token) {
+async function gql(token, query, variables) {
+  const res = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      Authorization: `bearer ${token}`,
+      "Content-Type": "application/json",
+      "User-Agent": "profile-readme-build",
+    },
+    body: JSON.stringify({ query, variables }),
+  });
+  if (!res.ok) throw new Error(`API GitHub : HTTP ${res.status}`);
+  const json = await res.json();
+  if (json.errors) throw new Error(`API GitHub : ${json.errors.map((e) => e.message).join(" ; ")}`);
+  return json.data.user;
+}
+
+/**
+ * @param {string} login
+ * @param {{token?: string, privateToken?: string}} tokens
+ */
+export async function fetchStats(login, { token, privateToken } = {}) {
   if (!token) {
     throw new Error(
       "GITHUB_TOKEN manquant. En local : GITHUB_TOKEN=$(gh auth token) npm run build:live",
     );
   }
+  const strongest = privateToken || token;
+
+  const profile = await gql(token, PROFILE_QUERY, { login });
+  const { privateRepos } = await gql(strongest, PRIVATE_QUERY, { login });
+
   const nodes = [];
-  let user;
+  const langToken = LANGUAGES_INCLUDE_PRIVATE ? strongest : token;
   let after = null;
   do {
-    const res = await fetch("https://api.github.com/graphql", {
-      method: "POST",
-      headers: {
-        Authorization: `bearer ${token}`,
-        "Content-Type": "application/json",
-        "User-Agent": "profile-readme-build",
-      },
-      body: JSON.stringify({ query: QUERY, variables: { login, after } }),
-    });
-    if (!res.ok) throw new Error(`API GitHub : HTTP ${res.status}`);
-    const json = await res.json();
-    if (json.errors) throw new Error(`API GitHub : ${json.errors.map((e) => e.message).join(" ; ")}`);
-    user = json.data.user;
-    nodes.push(...user.repositories.nodes);
-    const page = user.repositories.pageInfo;
-    after = page.hasNextPage ? page.endCursor : null;
+    const { repositories } = await gql(langToken, LANGUAGES_QUERY, { login, after });
+    nodes.push(...repositories.nodes);
+    after = repositories.pageInfo.hasNextPage ? repositories.pageInfo.endCursor : null;
   } while (after);
 
   const bytes = new Map();
@@ -75,9 +114,10 @@ export async function fetchStats(login, token) {
   const pcts = percentages(entries.map(([, v]) => v));
 
   return {
-    repos: user.repositories.totalCount,
-    contributions: user.contributionsCollection.contributionCalendar.totalContributions,
-    createdAt: new Date(user.createdAt),
+    repos: profile.publicRepos.totalCount,
+    privateRepos: privateRepos.totalCount,
+    contributions: profile.contributionsCollection.contributionCalendar.totalContributions,
+    createdAt: new Date(profile.createdAt),
     languages: entries.map(([name], i) => ({ name, pct: pcts[i] })),
   };
 }

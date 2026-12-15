@@ -39,9 +39,10 @@ jobs:
 
       - run: npm run build:live
         env:
-          # Optionnel : un secret PROFILE_TOKEN (PAT en lecture seule) compte
-          # aussi les contributions privées ; sinon le jeton du workflow suffit.
-          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          # Vue publique : contributions identiques au calendrier du profil.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optionnel (PAT fine-grained en lecture seule) : compte les dépôts privés.
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
 
       - name: Commit de la carte si elle a changé
         run: |
